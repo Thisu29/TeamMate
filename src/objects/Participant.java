@@ -19,7 +19,72 @@ public class Participant {
         this.skillLevel = skillLevel;
         this.preferredRole = preferredRole;
         this.personalityType = personalityType;
-
     }
+
+    //initialize getters
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPreferredGame() {
+        return preferredGame;
+    }
+    public int getSkillLevel() {
+        return skillLevel;
+    }
+    public String getPreferredRole() {
+        return preferredRole;
+    }
+    public int getPersonalityScore() {
+        return personalityScore;
+    }
+
+    public String getPersonalityType() {
+        return personalityType;
+    }
+
+    //Initialize setters
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setPreferredGame(String preferredGame) {
+        this.preferredGame = preferredGame;
+    }
+
+    public void setSkillLevel(int skillLevel) {
+        this.skillLevel = skillLevel;
+    }
+
+    public void setPreferredRole(String preferredRole) {
+        this.preferredRole = preferredRole;
+    }
+
+    public void setPersonalityScore(int personalityScore) {
+        this.personalityScore = personalityScore;
+    }
+
+    public void setPersonalityType(String personalityType) {
+        this.personalityType = personalityType;
+    }
+
+
+
 
 }
