@@ -4,8 +4,9 @@ import java.util.Scanner;
 
 public class OrganizerController {
 
-    Scanner scanner = new Scanner(System.in);
+    static Scanner scanner = new Scanner(System.in);
 
+    //print organizer menu
     public static void OrganizerFlow(){
         while(true){
             System.out.println("\nWelcome!!");
@@ -14,6 +15,7 @@ public class OrganizerController {
             System.out.println("3. View Formed Teams");
             System.out.println("4. Save formed teams to CSV");
             System.out.println("5. Go back to main");
+            String option = scanner.nextLine().trim();
         }
     }
 }
