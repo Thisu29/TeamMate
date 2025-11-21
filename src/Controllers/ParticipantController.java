@@ -8,14 +8,14 @@ import java.util.regex.Pattern;
 
 public class ParticipantController {
     static Scanner scanner = new Scanner(System.in);
-    private static Set<String> P_roles = new HashSet<>(Arrays.asList("Strategist","Attacker","Defender","Supporter","Coordinator"));
+    private static Set<String> Partcpnt_roles = new HashSet<>(Arrays.asList("Strategist","Attacker","Defender","Supporter","Coordinator"));
     private static final Pattern email_pattern = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
 
     //handle the survey and personality questions get from the participant
     public static void ParticipantFlow(){
 
         System.out.println("Welcome to the Participant Registration! \n Please fill all the details below \n");
-        
+
         //get inputs for the registration from the participant
         try{
             String name = promptNonEmpty("\nName: ");
@@ -37,11 +37,6 @@ public class ParticipantController {
         } catch (Exception e) {
             System.out.println("Error during participant registration: " + e.getMessage());
         }
-
-
-
-
-
     }
 
     //check for validations
@@ -76,7 +71,7 @@ public class ParticipantController {
         while (true) {
             System.out.print(prompt + " ");
             String s = scanner.nextLine().trim();
-            if (P_roles.contains(s)) return s;
+            if (Partcpnt_roles.contains(s)) return s;
             System.out.println("Invalid Role! Please enter Valid roles only");
 
         }
