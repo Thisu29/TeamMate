@@ -37,7 +37,7 @@ public class CsvUtil {
 
                 if (parsed != null) {
                     //update ID counter
-                    Participant.updateCsvId(parsed.getId());
+                    Participant.updateIdCounter(parsed.getId());
 
                     //add participant to list
                     list.add(parsed);
