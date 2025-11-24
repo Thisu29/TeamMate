@@ -1,6 +1,6 @@
 package Models;
 
-public class Participant {
+public class Participant implements Comparable<Participant> {
 
     //declare idCounter
     private static int idCounter = 0;
@@ -122,6 +122,22 @@ public class Participant {
     @Override
     public String toString() {
         return String.format("%s\t%s\t%s\t%s\t%d\t%s\t%d\t%s", id, name, email, preferredGame, skillLevel, preferredRole, personalityScore, personalityType);
+    }
+
+    //declare CompareTo method
+    @Override
+    public int compareTo(Participant o) {
+
+        //first compare by skill level (higher skill appear first)
+        int cmp = Integer.compare(this.skillLevel, o.skillLevel);
+        if (cmp != 0) return cmp;
+
+        //check if skill level is equal, if yes compare personality score
+        cmp = Integer.compare(this.personalityScore, o.personalityScore);
+        if (cmp != 0) return cmp;
+
+        //if both are equal compare ID
+        return this.id.compareTo(o.id);
     }
 
     public String toCsvLine() {
