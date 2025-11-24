@@ -48,6 +48,41 @@ public class Team {
         );
     }
 
+    //count how many participants prefer each game
+    public Map<String, Long> prefGameCount() {
+        return members.stream()
+                .collect(Collectors.groupingBy(Participant::getPreferredGame, //group by game
+                Collectors.counting())
+        );
+    }
+
+    //count how many participants belong to each personality type
+    public Map<String, Long> personalityCount() {
+        return members.stream()
+                .collect(Collectors.groupingBy(Participant::getPersonalityType, //group by personality type
+                Collectors.counting()))
+        ;
+    }
+
+    //show teams after formation including each members details
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Team: ").append(teamId).append("\n Average skill:").append(String.format("%.2f", averageSkill()));
+
+        //print for each member
+        for (Participant p : members) {
+            sb.append(" ").append(p.getId()).append(" | ").append(p.getName())
+                    .append(" | Skill level: ").append(p.getSkillLevel())
+                    .append(" | Game type: ").append(p.getPreferredGame())
+                    .append(" | Role: ").append(p.getPreferredRole())
+                    .append(" | ").append(p.getPersonalityType())
+                    .append(" (").append(p.getPersonalityScore()).append(")\n")
+            ;
+        }
+        return sb.toString();
+    }
+
 
 
 
