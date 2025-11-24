@@ -3,6 +3,8 @@ package Models;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 //represent a single team in the system
 
@@ -24,9 +26,26 @@ public class Team {
         return members;
     }
 
-    //getters declaration
-    public void addParticipant(Participant p) {
+    //add a participant to the team
+    public void add(Participant p) {
         members.add(p);
+    }
+
+    //calculate average skill level of all participants in the team
+    public double averageSkill() {
+        if (members.isEmpty()) return 0.0;
+        return members.stream() //convert list to a stream
+                .mapToInt(Participant::getSkillLevel)//convert each participant to int value
+                .average()
+                .orElse(0.0); //if team is empty return 0.0
+    }
+
+    //count how many participants belong to each preferred role
+    public Map<String, Long> prefRoleCount() {
+        return members.stream() //convert list to a stream
+                .collect(Collectors.groupingBy(Participant::getPreferredRole, //group by role
+                Collectors.counting())  //count how
+        );
     }
 
 
