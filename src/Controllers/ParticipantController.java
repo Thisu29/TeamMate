@@ -50,8 +50,8 @@ public class ParticipantController {
         }
     }
 
-    //validate Integers
-    private static int IntInRange(String prompt, int min, int max) {
+    //validate Integers (public since organizerController class also uses it))
+    public static int IntInRange(String prompt, int min, int max) {
         while (true) {
             System.out.print(prompt + " ");
             String s = scanner.nextLine().trim();
