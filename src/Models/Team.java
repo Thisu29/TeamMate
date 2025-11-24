@@ -1,34 +1,37 @@
 package Models;
 
 
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 
 //represent a single team in the system
 
 public class Team {
     //variable declaration
-    private String teamId;
-    private List<Participant> participants;
+    private final int teamId;
+
+    //list of participants in the team
+    private final List<Participant> members = new ArrayList<>();
 
     //constructor declaration
-    public Team(String teamId) {
-        this.teamId = teamId;
-        this.participants = new LinkedList<>();
+    public Team(int teamId) {this.teamId = teamId; }
+
+    public int getTeamId() {
+        return teamId;
+    }
+
+    public List<Participant> getMembers() {
+        return members;
     }
 
     //getters declaration
     public void addParticipant(Participant p) {
-        participants.add(p);
+        members.add(p);
     }
 
-    public String getTeamId() {
-        return teamId;
-    }
 
-    public List<Participant> getParticipants() {
-        return participants;
-    }
+
+
 
 }
 
