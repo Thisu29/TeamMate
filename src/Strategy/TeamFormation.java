@@ -1,6 +1,5 @@
 package Strategy;
 
-import Controllers.ParticipantController;
 import Models.Participant;
 import Models.Team;
 import Utils.DataStore;
@@ -13,7 +12,7 @@ public class TeamFormation implements TeamFormationStrategy {
     private static final int maxPerGame = 2;
 
     @Override
-    public List<Team> formTeams(List<Participant> participants, int teamSize) throws Exception {
+    public List<Team> formTeams(List<Participant> participants, int teamSize) {
 
         DataStore.unassignedParticipants = new ArrayList<>();
 
@@ -38,10 +37,6 @@ public class TeamFormation implements TeamFormationStrategy {
             }
         }
 
-        //create empty team objects
-        List<Team> teams = new ArrayList<>();
-        for (int i = 0; i < numOfTeams; i++)
-            teams.add(new Team(i + 1));
 
         //teams with minimum leaser and relative participants for teams
         int numOfTeams = Math.min(leaders.size(), participants.size() / teamSize);
@@ -51,6 +46,12 @@ public class TeamFormation implements TeamFormationStrategy {
             DataStore.unassignedParticipants.addAll(participants);
             return new ArrayList<>();
         }
+
+        //create empty team objects
+        List<Team> teams = new ArrayList<>();
+        for (int i = 0; i < numOfTeams; i++)
+            teams.add(new Team(i + 1));
+
 
         //--make sure each team has exactly 1 leader
         for (int i = 0; i < numOfTeams; i++) {
@@ -98,9 +99,81 @@ public class TeamFormation implements TeamFormationStrategy {
         balanced = remainingBalanced;
 
 
+        //fill remaining slots
+        List<Participant> remaining = new ArrayList<>();
+
+        for (Participant p : balanced) {
+            boolean isPlaced = false;
+
+            teams.sort(Comparator.comparingDouble(Team :: averageSkill));
+
+            for (Team t : teams) {
+                if (t.getMembers().size() < teamSize && passCondition(p, t)) {
+                    t.add(p);
+                    isPlaced = true;
+                    break;
+                }
+            }
+            if (!isPlaced) remaining.add(p);
+        }
+        DataStore.unassignedParticipants.addAll(remaining);
+
+        //check and keep fully valid teams only
+        List <Team> finalTeams = new ArrayList<>();
+
+        for (Team t : teams) {
+            if (isValidTeam(t, teamSize)) {
+                finalTeams.add(t);
+            }else{
+                DataStore.unassignedParticipants.addAll(t.getMembers());
+            }
+        }
+
+        for (int i = numOfTeams; i < leaders.size(); i++)
+            DataStore.unassignedParticipants.add(leaders.get(i));
+
+        return finalTeams;
+    }
+
+    //===STRUCTURE VALIDATIONS
+    private boolean isValidTeam(Team t, int teamSize) {
+
+        //team must be full (user given size)
+        if(t.getMembers().size() != teamSize) return false;
+
+        //must have exactly one leader
+        long leaders = t.personalityCount().getOrDefault("Leader", 0L);
+        if (leaders != 1) return false;
+
+        //must have 2 or less than thinkers
+        long thinkers = t.personalityCount().getOrDefault("Thinker", 0L);
+        if (thinkers != 2) return false;
+
+        //must have 2 different preferred roles
+        Map<String, Long> roles = t.prefRoleCount();
+        if (roles.size() <2) return false;
+
+        //roles cannot dominate whole team
+        for (long x : roles.values()) {
+            if (x > teamSize - 1) return false;
+        }
+        return true;
+    }
 
 
+    //CHECK CONDITIONS
+    private boolean passCondition(Participant p, Team t) {
+        Map<String, Long> games = t.prefGameCount();
 
+        if (p.getPersonalityType().equals("Thinker")) {
+            long th = t.personalityCount().getOrDefault("Thinker", 0L);
+            if (th >=2) return true;
+        }
+
+        if (games.getOrDefault(p.getPreferredGame(), 0L) >= maxPerGame)
+            return false;
+
+        return true;
     }
 
 }
