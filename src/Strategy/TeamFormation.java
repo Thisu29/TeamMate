@@ -21,6 +21,7 @@ public class TeamFormation implements TeamFormationStrategy {
 
         //shuffle participants in order to keep fairness
         Collections.shuffle(participants);
+        participants.sort(Collections.reverseOrder());
 
 
         //separate personality types
@@ -108,7 +109,7 @@ public class TeamFormation implements TeamFormationStrategy {
             teams.sort(Comparator.comparingDouble(Team :: averageSkill));
 
             for (Team t : teams) {
-                if (t.getMembers().size() < teamSize && passCondition(p, t)) {
+                if (t.getMembers().size() < teamSize && passCondition(t, p)) {
                     t.add(p);
                     isPlaced = true;
                     break;
@@ -135,6 +136,21 @@ public class TeamFormation implements TeamFormationStrategy {
         return finalTeams;
     }
 
+    //CHECK CONDITIONS
+    private boolean passCondition(Team t, Participant p) {
+        Map<String, Long> games = t.prefGameCount();
+
+        if (p.getPersonalityType().equals("Thinker")) {
+            long th = t.personalityCount().getOrDefault("Thinker", 0L);
+            if (th >=2) return false;
+        }
+
+        if (games.getOrDefault(p.getPreferredGame(), 0L) >= maxPerGame)
+            return false;
+
+        return true;
+    }
+
     //===STRUCTURE VALIDATIONS
     private boolean isValidTeam(Team t, int teamSize) {
 
@@ -147,7 +163,7 @@ public class TeamFormation implements TeamFormationStrategy {
 
         //must have 2 or less than thinkers
         long thinkers = t.personalityCount().getOrDefault("Thinker", 0L);
-        if (thinkers != 2) return false;
+        if (thinkers > 2) return false;
 
         //must have 2 different preferred roles
         Map<String, Long> roles = t.prefRoleCount();
@@ -159,21 +175,4 @@ public class TeamFormation implements TeamFormationStrategy {
         }
         return true;
     }
-
-
-    //CHECK CONDITIONS
-    private boolean passCondition(Participant p, Team t) {
-        Map<String, Long> games = t.prefGameCount();
-
-        if (p.getPersonalityType().equals("Thinker")) {
-            long th = t.personalityCount().getOrDefault("Thinker", 0L);
-            if (th >=2) return true;
-        }
-
-        if (games.getOrDefault(p.getPreferredGame(), 0L) >= maxPerGame)
-            return false;
-
-        return true;
-    }
-
 }
