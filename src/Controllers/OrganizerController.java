@@ -1,11 +1,13 @@
 package Controllers;
 
 import Models.Participant;
+import Models.Team;
 import Strategy.TeamFormation;
 import Threads.TeamFormationThread;
 import Utils.CsvUtil;
 import Utils.DataStore;
 
+import javax.xml.crypto.Data;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -59,9 +61,11 @@ public class OrganizerController {
                         break;
                     }
 
+                    //get team size from the user with validations
                     int teamSize = IntInRange("Enter the team size: ", 1,100);
                     System.out.println("Forming Teams....");
 
+                    //create a new thread to handle team formation process
                     TeamFormationThread tft = new TeamFormationThread(
                             new ArrayList<>(DataStore.loadParticipants), teamSize,
                             new TeamFormation()
@@ -69,8 +73,56 @@ public class OrganizerController {
 
                     tft.start();
 
+                    try {
+                        tft.join(10000); //wait 10 seconds max for thread to finish
+                    } catch (InterruptedException ignored) {}
 
+                    //get final from the thread
+                    DataStore.loadFormedTeams =tft.getFinalResult();
 
+                    //check if teams were formed and let the user know
+                    if (DataStore.loadFormedTeams == null)
+                        System.out.println("Team formation failed or timed out.");
+                    else
+                        System.out.println("Teams formed successfully");
+                    break;
+
+                    //OPTION 03: VIEW FORMED TEAMS
+                case "3":
+                //check if teams are formed to view
+                    if (DataStore.loadFormedTeams == null){
+                        System.out.println("No teams formed yet. Use option 2 to form teams!");
+                    } else {
+                        for (Team t : DataStore.loadFormedTeams) {
+                            System.out.println(t); //print each team
+                        }
+                    }
+                    break;
+
+                //OPTION 04: SAVE FORMED TEAMS TO CSV
+                case "4":
+                    //check if teams are formed to save
+                    if (DataStore.loadFormedTeams == null){
+                        System.out.println("No teams to save yet. Use option 2 to form teams!");
+                    } else {
+                        //get user desired path to save CSV
+                        System.out.println("Enter path for formed teams CSV to save: ");
+                        String out = scanner.nextLine().trim();
+
+                        //validate file path
+                        if(out.isEmpty()){
+                            System.out.println("Invalid path! try again");
+                            break;
+                        }
+                        try {
+                            //call CSV Util method to save CSV
+                            CsvUtil.saveTeamsToCsv(out, DataStore.loadFormedTeams);
+                            System.out.println("Teams saved successfully to " + out);
+                        } catch (IOException ioe){
+                            System.out.println("Error when saving teams to CSV: " + ioe.getMessage());
+                        }
+                    }
+                    break;
 
             }
         }
