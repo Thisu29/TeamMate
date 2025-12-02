@@ -1,5 +1,6 @@
 import java.util.Scanner;
 
+import static Controllers.OrganizerController.OrganizerFlow;
 import static Controllers.ParticipantController.ParticipantFlow;
 
 public class Main {
@@ -21,6 +22,7 @@ public class Main {
                     ParticipantFlow();
                     break;
                 case "O":
+                    OrganizerFlow();
                     break;
                 case "Q":
                     break mainLoop;
@@ -28,5 +30,11 @@ public class Main {
                     System.out.println("Invalid choice. Please choose again.");
             }
         }
+        exit();
+    }
+
+    private static void exit(){
+        System.out.println("Exiting.....");
+        System.out.println("Thank you for using Teammate!");
     }
 }
