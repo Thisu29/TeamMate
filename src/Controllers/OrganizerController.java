@@ -150,7 +150,24 @@ public class OrganizerController {
 
             }
         }
+    }
 
+    //helper method to validate user prompt
+    private static int IntInRange(String prompt, int min, int max){
+        while (true){
+            System.out.println(prompt + " ");
+            String s = scanner.nextLine().trim();
 
+            try{
+                int num = Integer.parseInt(s);
+
+                //check if entered value is within range
+                if (num < min || num > max) {
+                    System.out.println("sorry! value must be between" + min + " and " + max);
+                } else return num;
+            } catch (NumberFormatException e){
+                System.out.println("Enter again: ");
+            }
+        }
     }
 }
