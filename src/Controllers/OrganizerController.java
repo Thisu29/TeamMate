@@ -7,14 +7,10 @@ import Threads.TeamFormationThread;
 import Utils.CsvUtil;
 import Utils.DataStore;
 
-import javax.xml.crypto.Data;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-
-//error handling import
-import static Controllers.ParticipantController.IntInRange;
 
 public class OrganizerController {
 
@@ -30,7 +26,7 @@ public class OrganizerController {
             System.out.println("4. Save formed teams to CSV");
             System.out.println("5. View unassigned participants");
             System.out.println("\n6. Go back to main ");
-            System.out.println("Enter your choice: ");
+            System.out.println("Enter your choice: " + "\n");
             String option = scanner.nextLine().trim();
 
             switch (option){

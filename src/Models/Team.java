@@ -7,9 +7,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 //represent a single team in the system
-
 public class Team {
-    //variable declaration
     private final int teamId;
 
     //list of participants in the team
@@ -17,11 +15,6 @@ public class Team {
 
     //constructor declaration
     public Team(int teamId) {this.teamId = teamId; }
-
-    public int getTeamId() {
-        return teamId;
-    }
-
     public List<Participant> getMembers() {
         return members;
     }
@@ -42,9 +35,9 @@ public class Team {
 
     //count how many participants belong to each preferred role
     public Map<String, Long> prefRoleCount() {
-        return members.stream() //convert list to a stream
+        return members.stream()
                 .collect(Collectors.groupingBy(Participant::getPreferredRole, //group by role
-                Collectors.counting())  //count how
+                Collectors.counting())
         );
     }
 
@@ -91,10 +84,5 @@ public class Team {
         }
         return sb.toString();
     }
-
-
-
-
-
 }
 

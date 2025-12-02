@@ -28,8 +28,7 @@ public class Participant implements Comparable<Participant> {
         this.personalityScore = personalityScore;
         this.personalityType = personalityType;
 
-        //update ID counter
-        updateIdCounter(id);
+        updateIdCounter(id); //update ID counter
     }
 
     //declare constructor when new participants are added
@@ -66,15 +65,12 @@ public class Participant implements Comparable<Participant> {
     public String getId() {
         return id;
     }
-
     public String getName() {
         return name;
     }
-
     public String getEmail() {
         return email;
     }
-
     public String getPreferredGame() {
         return preferredGame;
     }
@@ -87,7 +83,6 @@ public class Participant implements Comparable<Participant> {
     public int getPersonalityScore() {
         return personalityScore;
     }
-
     public String getPersonalityType() {
         return personalityType;
     }

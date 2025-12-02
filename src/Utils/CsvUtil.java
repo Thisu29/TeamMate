@@ -20,7 +20,7 @@ public class CsvUtil {
         Path p = Paths.get(path);
 
         if (!Files.exists(p))
-            throw new FileNotFoundException("sorry! CSV file now found: " + path);
+            throw new FileNotFoundException("sorry! CSV file not found: " + path);
 
         try (BufferedReader br = Files.newBufferedReader(p)){
             String header = br.readLine();
@@ -36,17 +36,13 @@ public class CsvUtil {
                 Participant parsed = parseLine(line);
 
                 if (parsed != null) {
-                    //update ID counter
-                    Participant.updateIdCounter(parsed.getId());
-
-                    //add participant to list
-                    list.add(parsed);
+                    Participant.updateIdCounter(parsed.getId()); //update ID counter
+                    list.add(parsed);//add participant to list
                 }
             }
         }
         return list;
     }
-
 
     //---Parse one CSV row into Participant object
     private static Participant parseLine(String line){
@@ -54,9 +50,9 @@ public class CsvUtil {
         //split the row into columns
         List<String> columns = splitCsvLine(line);
 
-        //check if every row has 8 columns..if not ignore
+        //check if every row has 8 columns, if not ignore
         if (columns.size() <8) {
-            System.out.println("Skipping invalid row (not enough columns): \" + line");
+            System.out.println("Skipping invalid row (not enough columns): " + line);
             return null;
         }
 
@@ -73,24 +69,24 @@ public class CsvUtil {
         //VARIABLE VALIDATION---
         //validate ID format
         if (!id.matches("P\\d+")) {
-            System.out.println("Skipping invalid row: \" + line");
+            System.out.println("Skipping invalid row: " + line);
             return null;
         }
 
         //validate name (check if field is empty)
         if (name.isEmpty()) {
-            System.out.println("Skipping invalid row: \" + line");
+            System.out.println("Skipping invalid row: " + line);
         }
 
         //validate email format
-        if (email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
-            System.out.println("Skipping invalid row because of invalid email: \" + line");
+        if (!email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")) {
+            System.out.println("Skipping invalid row because of invalid email: " + line);
             return null;
         }
 
         //check if field is empty
         if (preferredGame.isEmpty()) {
-            System.out.println("Skipping invalid row: \" + line");
+            System.out.println("Skipping invalid row: " + line);
             return null;
         }
 
@@ -100,14 +96,14 @@ public class CsvUtil {
             skill =Integer.parseInt(skillLevel);
             if (skill <1 || skill >10) throw new Exception();
         } catch (Exception e){
-            System.out.println("Skipping invalid row...skill level not in range: \" + line");
+            System.out.println("Skipping invalid row...skill level not in range: " + line);
             return null;
         }
 
         //check if the role is valid
         Set<String> validRoles = new HashSet<>(Arrays.asList("Strategist", "Attacker", "Defender", "Supporter", "Coordinator"));
         if (!validRoles.contains(preferredRole)){
-            System.out.println("Skipping invalid row: \" + line");
+            System.out.println("Skipping invalid row: " + line);
             return null;
         }
 
@@ -115,9 +111,15 @@ public class CsvUtil {
         int score;
         try{
             score =Integer.parseInt(PersonalityScore);
-            if (score <49 || score >100) throw new Exception();
+            if (score < 0 || score >100) throw new Exception();
         } catch (Exception e){
-            System.out.println("Skipping row because of invalid personality score: \" + line");
+            System.out.println("Skipping row because of invalid personality score: " + line);
+            return null;
+        }
+
+        //validate personality type
+        if (!personalityType.equals("Leader") && !personalityType.equals("Balanced") && !personalityType.equals("Thinker")){
+            System.out.println("Skipping row because of invalid personality type: " + line);
             return null;
         }
 

@@ -33,7 +33,6 @@ public class TeamFormationThread extends Thread{
 
     //get final result after thread finish
     public List<Team> getFinalResult() {
-
         return finalResult;
     }
 
