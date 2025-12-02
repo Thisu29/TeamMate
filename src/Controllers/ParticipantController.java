@@ -13,13 +13,19 @@ import java.util.regex.Pattern;
 
 public class ParticipantController {
     static Scanner scanner = new Scanner(System.in);
-    private static Set<String> Partcpnt_roles = new HashSet<>(Arrays.asList("Strategist","Attacker","Defender","Supporter","Coordinator"));
+    private static Set<String> Participant_roles = new HashSet<>(Arrays.asList("Strategist","Attacker","Defender","Supporter","Coordinator"));
     private static final Pattern email_pattern = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
 
     //handle the survey and personality questions get from the participant
     public static void ParticipantFlow(){
 
-        System.out.println("Welcome to the Participant Registration! \n Please fill all the details below \n");
+        System.out.println("==== Welcome to the Participant Registration! ==== \n Please fill all the details below \n");
+
+        //check if CSV is uploaded first
+        if (DataStore.loadCSVPath == null) {
+            System.out.println("Please make sure Organizer has uploaded a CSV before adding participants!");
+            return;
+        }
 
         //get inputs for the registration from the participant
         try{
@@ -98,7 +104,7 @@ public class ParticipantController {
         }
     }
 
-    //validate Integers (public since organizerController class also uses it))
+    //validate Integers (public since organizerController class also uses it)
     public static int IntInRange(String prompt, int min, int max) {
         while (true) {
             System.out.print(prompt + " ");
@@ -119,7 +125,7 @@ public class ParticipantController {
         while (true) {
             System.out.print(prompt + " ");
             String s = scanner.nextLine().trim();
-            if (Partcpnt_roles.contains(s)) return s;
+            if (Participant_roles.contains(s)) return s;
             System.out.println("Invalid Role! Please enter Valid roles only");
 
         }
