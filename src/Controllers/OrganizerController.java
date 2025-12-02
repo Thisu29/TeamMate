@@ -28,7 +28,8 @@ public class OrganizerController {
             System.out.println("2. Form Teams");
             System.out.println("3. View Formed Teams");
             System.out.println("4. Save formed teams to CSV");
-            System.out.println("5. Go back to main");
+            System.out.println("5. View unassigned participants");
+            System.out.println("\n6. Go back to main ");
             System.out.println("Enter your choice: ");
             String option = scanner.nextLine().trim();
 
@@ -123,6 +124,29 @@ public class OrganizerController {
                         }
                     }
                     break;
+
+                //OPTION 05: VIEW PARTICIPANT WHO WERE NOT ASSIGNED
+                case "5":
+                    if (DataStore.loadFormedTeams == null){
+                        System.out.println("No teams  were formed yet. Use option 2 to form teams!");
+                    } else {
+                        if (DataStore.unassignedParticipants.isEmpty())
+                            System.out.println("No assigned participants to view!");
+                        else {
+                            System.out.println("UNASSIGNED PARTICIPANTS: ");
+                            for (Participant p : DataStore.unassignedParticipants) {
+                                System.out.println(p);
+                            }
+                        }
+                    }
+                    break;
+
+                //OPTION 06: EXIT ORGANIZER MENU AND GO BACK
+                case "6":
+                    return; //exit
+
+                default:
+                    System.out.println("Invalid choice! please try again");
 
             }
         }
