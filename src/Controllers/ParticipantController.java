@@ -1,5 +1,10 @@
 package Controllers;
 
+import Models.Participant;
+import Threads.SurveyThread;
+import Utils.CsvUtil;
+import Utils.DataStore;
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Scanner;
@@ -33,6 +38,49 @@ public class ParticipantController {
             answers[2] = IntInRange("Q3: I work well with others and enjoy collaborative teamwork: ",1,5);
             answers[3] = IntInRange("Q4: I am calm under pressure and can help maintain team morale: ",1,5);
             answers[4] = IntInRange("Q5: I like making quick decisions and adapting in dynamic situations.: ",1,5);
+
+            //SURVEY PROCESSING USING THREADS
+
+            //create threat
+            SurveyThread st = new SurveyThread(answers);
+            st.start(); //start
+
+            try{
+                st.join(2000); //wait 2 sec to finish the thread
+            } catch (InterruptedException ignored) {}
+
+            int score = st.getScoreCalc(); //get calculated score
+
+            //if thread exceed time, fallback to a default value
+            if (score == -1) {
+                System.out.println("Survey processing took too long! default score to 50");
+                score = 50;
+            }
+
+            //determine which type the participant is based on the score
+            String type = (score >= 90) ? "Leader"
+                    : (score >= 70 ? "Balanced"
+                    : "Thinker");
+
+            //create new participant object with collected data
+            Participant p = new Participant(name, email, pref_game, skill_level, role, score, type);
+
+            String CSVPath = DataStore.loadCSVPath; //get CSV path
+
+            //append new participant to CSV
+            try {
+                CsvUtil.appendParticipantToCSV(CSVPath, p);
+                System.out.println("Participant " + p.getName() + " has been successfully saved to CSV!");
+
+                //update loaded list
+                if(DataStore.loadParticipants != null) {
+                    DataStore.loadParticipants.add(p);
+                }
+
+            //error handling
+            }catch(Exception ioe){
+                System.out.println("Failed to append participant to CSV!");
+            }
 
         } catch (Exception e) {
             System.out.println("Error during participant registration: " + e.getMessage());
