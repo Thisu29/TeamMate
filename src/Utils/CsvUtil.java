@@ -164,11 +164,9 @@ public class CsvUtil {
         boolean exists = Files.exists(Paths.get(path));
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(path, true))) {
 
-            /*
             if (!exists) {
                 bw.write("ID,Name,Email,PreferredGame,SkillLevel,PreferredRole,PersonalityScore,PersonalityType\n");
-            }*/
-
+            }
             //write participant row
             bw.write(p.toCsvLine());
             bw.write("\n");
@@ -182,6 +180,9 @@ public class CsvUtil {
 
             //write the header
             bw.write("TeamID,ID,Name,Email,PreferredGame,SkillLevel,PreferredRole,PersonalityScore,PersonalityType\n");
+            for (Team t : teams) {
+                bw.write(t.toCsvLine());
+            }
         }
     }
 }

@@ -83,6 +83,15 @@ public class Team {
         return sb.toString();
     }
 
+    public String toCsvLine() {
+        StringBuilder sb = new StringBuilder();
+        for (Participant p : members) {
+            sb.append(teamId).append(",")
+                    .append(p.toCsvLine()).append("\n");
+        }
+        return sb.toString();
+    }
+
 
 
 
