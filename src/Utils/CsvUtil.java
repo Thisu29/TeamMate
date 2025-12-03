@@ -19,9 +19,6 @@ public class CsvUtil {
         List<Participant> list = new ArrayList<>();
         Path p = Paths.get(path);
 
-        if (!Files.exists(p))
-            throw new FileNotFoundException("sorry! CSV file not found: " + path);
-
         try (BufferedReader br = Files.newBufferedReader(p)){
             String header = br.readLine();
             if (header == null)

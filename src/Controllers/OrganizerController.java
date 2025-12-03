@@ -33,20 +33,23 @@ public class OrganizerController {
 
                 //OPTION 01: Load participants from CSV
                 case "1":
-                    System.out.println("Enter CSV file path to load participants: ");
-                    String file_path = scanner.nextLine().trim();
+                    while (true){
+                        System.out.println("Enter CSV file path to load participants: ");
+                        String file_path = scanner.nextLine().trim();
 
-                    try{
-                        //load participants using the CSV utility
-                        List<Participant> loaded = CsvUtil.loadParticipantsFrmCSV(file_path);
+                        try{
+                            //load participants using the CSV utility
+                            List<Participant> loaded = CsvUtil.loadParticipantsFrmCSV(file_path);
 
-                        //store participants (in an array list) and the file path
-                        DataStore.loadParticipants = new ArrayList<>(loaded);
-                        DataStore.loadCSVPath = file_path;
+                            //store participants (in an array list) and the file path
+                            DataStore.loadParticipants = new ArrayList<>(loaded);
+                            DataStore.loadCSVPath = file_path;
 
-                        System.out.println("Loaded participants from CSV " + DataStore.loadParticipants.size());
-                    } catch (IOException ioe) {
-                        System.out.println("Error when loading CSV, please try again" + ioe.getMessage());
+                            System.out.println("Loaded participants from CSV " + DataStore.loadParticipants.size());
+                            break;
+                        } catch (IOException ioe) {
+                            System.out.println("Error when loading CSV, please try again" + ioe.getMessage());
+                        }
                     }
                     break;
 
