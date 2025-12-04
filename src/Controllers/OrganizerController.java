@@ -12,9 +12,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+import java.util.logging.Logger;
+
+
+
 public class OrganizerController {
 
     static Scanner scanner = new Scanner(System.in);
+    private static final Logger logger = Logger.getLogger(OrganizerController.class.getName());
+
 
     //Handle the organizer menu
     public static void OrganizerFlow(){
@@ -33,6 +39,8 @@ public class OrganizerController {
 
                 //OPTION 01: Load participants from CSV
                 case "1":
+                    logger.info("CSV upload initiated by user.");
+
                     while (true){
                         System.out.println("Enter CSV file path to load participants: ");
                         String file_path = scanner.nextLine().trim();
@@ -45,9 +53,13 @@ public class OrganizerController {
                             DataStore.loadParticipants = new ArrayList<>(loaded);
                             DataStore.loadCSVPath = file_path;
 
+                            logger.info("CSV upload successful. Loaded " + loaded.size() + " participants from: " + file_path);
+
+
                             System.out.println("Loaded participants from CSV " + DataStore.loadParticipants.size());
                             break;
                         } catch (IOException ioe) {
+                            logger.warning("CSV upload failed. Path: " + file_path + ". Error: " + ioe.getMessage());
                             System.out.println("Error when loading CSV, please try again" + ioe.getMessage());
                         }
                     }
@@ -81,10 +93,13 @@ public class OrganizerController {
                     DataStore.loadFormedTeams =tft.getFinalResult();
 
                     //check if teams were formed and let the user know
-                    if (DataStore.loadFormedTeams == null)
+                    if (DataStore.loadFormedTeams == null) {
+                        logger.warning("Team formation failed or timed out.");
                         System.out.println("Team formation failed or timed out.");
-                    else
-                        System.out.println("Teams formed successfully");
+                    }else {
+                        logger.info("Team formation completed successfully. Total teams: " + DataStore.loadFormedTeams.size());
+                        System.out.println(DataStore.loadFormedTeams.size() + "Teams formed successfully");
+                    }
                     break;
 
                     //OPTION 03: VIEW FORMED TEAMS
@@ -115,11 +130,15 @@ public class OrganizerController {
                             break;
                         }
                         try {
+                            logger.info("Saving formed teams to CSV at: " + out);
+
                             //call CSV Util method to save CSV
                             CsvUtil.saveTeamsToCsv(out, DataStore.loadFormedTeams);
-                            System.out.println("Teams saved successfully to " + out);
+                            System.out.println("\nTeams saved successfully to " + out);
                         } catch (IOException ioe){
-                            System.out.println("Error when saving teams to CSV: " + ioe.getMessage());
+                            logger.severe("Error saving teams to CSV: " + ioe.getMessage());
+
+                            System.out.println("\nError when saving teams to CSV: " + ioe.getMessage());
                         }
                     }
                     break;
@@ -132,7 +151,10 @@ public class OrganizerController {
                         if (DataStore.unassignedParticipants.isEmpty())
                             System.out.println("No assigned participants to view!");
                         else {
-                            System.out.println("UNASSIGNED PARTICIPANTS: ");
+                            //show unassigned participants
+                            logger.info("Displaying " + DataStore.unassignedParticipants.size() + " unassigned participants.");
+
+                            System.out.println("\n UNASSIGNED PARTICIPANTS: ");
                             for (Participant p : DataStore.unassignedParticipants) {
                                 System.out.println(p);
                             }
