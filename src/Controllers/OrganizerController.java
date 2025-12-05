@@ -58,7 +58,7 @@ public class OrganizerController {
                             break;
                         } catch (IOException ioe) {
                             logger.warning("CSV upload failed. Path: " + file_path + ". Error: " + ioe.getMessage());
-                            System.out.println("Error when loading CSV, please try again" + ioe.getMessage());
+                            System.out.println("Error when loading CSV, please try again");
                         }
                     }
                     break;
