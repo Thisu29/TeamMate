@@ -6,14 +6,14 @@ public class Participant implements Comparable<Participant> {
     private static int idCounter = 0;
 
     //declare attributes
-    private String id;
-    private String name;
-    private String email;
-    private String preferredGame;
-    private int skillLevel;
-    private String preferredRole;
-    private int personalityScore;
-    private String personalityType;
+    private final String id;
+    private final String name;
+    private final String email;
+    private final String preferredGame;
+    private final int skillLevel;
+    private final String preferredRole;
+    private final int personalityScore;
+    private final String personalityType;
 
     //declare constructor
     public Participant(String id, String name, String email, String preferredGame,
@@ -68,9 +68,7 @@ public class Participant implements Comparable<Participant> {
     public String getName() {
         return name;
     }
-    public String getEmail() {
-        return email;
-    }
+
     public String getPreferredGame() {
         return preferredGame;
     }
@@ -85,32 +83,6 @@ public class Participant implements Comparable<Participant> {
     }
     public String getPersonalityType() {
         return personalityType;
-    }
-
-    //Initialize setters
-    public void setId(String id) {
-        this.id = id;
-    }
-    public void setName(String name) {
-        this.name = name;
-    }
-    public void setEmail(String email) {
-        this.email = email;
-    }
-    public void setPreferredGame(String preferredGame) {
-        this.preferredGame = preferredGame;
-    }
-    public void setSkillLevel(int skillLevel) {
-        this.skillLevel = skillLevel;
-    }
-    public void setPreferredRole(String preferredRole) {
-        this.preferredRole = preferredRole;
-    }
-    public void setPersonalityScore(int personalityScore) {
-        this.personalityScore = personalityScore;
-    }
-    public void setPersonalityType(String personalityType) {
-        this.personalityType = personalityType;
     }
 
     //to string method

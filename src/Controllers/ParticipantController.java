@@ -29,16 +29,17 @@ public class ParticipantController {
 
         logger.info("Participant registration flow started.");
 
-        System.out.println("==== Welcome to the Participant Registration! ==== \n Please fill all the details below \n");
+        System.out.println("==== Welcome to the Participant Registration! ==== \n");
 
         //check if CSV is uploaded first
-        if (DataStore.loadCSVPath == null) {
-            System.out.println("Please make sure Organizer has uploaded a CSV before adding participants!");
+        if (DataStore.loadCSVPath == null) {   //seq 1.1
+            System.out.println("**Please make sure Organizer has uploaded a CSV before adding participants!"); //1.2
             return;
         }
 
         //get inputs for the registration from the participant
-        try{
+        try{  //seq 2
+            System.out.println("\n     Please fill all the details below");
             String name = getNonEmpty("\nName: ");
             String email = getValidEmail("Email: ");
             String pref_game = getPreferredGame();
@@ -46,7 +47,7 @@ public class ParticipantController {
             String role = getRole();
 
 
-            //get answers for the personality questions
+            //get answers for the personality questions  *seq 3
             System.out.println("\n Please answer the below 5 personality questions from 1 being [strongly disagree] and 5 being [strongly agree]\n");
 
             int[] answers = new int[5];
@@ -59,14 +60,14 @@ public class ParticipantController {
             //SURVEY PROCESSING USING THREADS
 
             //create threat
-            SurveyThread st = new SurveyThread(answers);
-            st.start(); //start
+            SurveyThread st = new SurveyThread(answers);  //seq 4
+            st.start(); //start  //seq 5
 
             try{
                 st.join(2000); //wait 2 sec to finish the thread
             } catch (InterruptedException ignored) {}
 
-            int score = st.getScoreCalc(); //get calculated score   **seq 7.2.2
+            int score = st.getScoreCalc(); //get calculated score   **seq 5.2
 
             //if thread exceed time, fallback to a default value
             if (score == -1) {
@@ -77,21 +78,21 @@ public class ParticipantController {
             logger.info("Survey completed. personality score = " + score);
 
             //determine which type the participant is based on the score
-            String type = (score >= 90) ? "Leader"
+            String type = (score >= 90) ? "Leader"  //seq 5.2.1 - 5.2.3
                     : (score >= 70 ? "Balanced"
                     : "Thinker");
 
             //create new participant object with collected data
-            Participant p = new Participant(name, email, pref_game, skill_level, role, score, type);
+            Participant p = new Participant(name, email, pref_game, skill_level, role, score, type); //seq 6
 
             logger.info("Generated participant type: " + type);
 
-            String CSVPath = DataStore.loadCSVPath; //get CSV path
+            String CSVPath = DataStore.loadCSVPath; //get CSV path  seq 7
 
             //append new participant to CSV
             try {
-                CsvUtil.appendParticipantToCSV(CSVPath, p);
-                System.out.println("Participant " + p.getName() + " has been successfully saved to CSV!");
+                CsvUtil.appendParticipantToCSV(CSVPath, p);   //seq 7.1
+                System.out.println("Participant " + p.getName() + " has been successfully saved to CSV!"); //7.1.1
 
                 //update loaded list
                 if(DataStore.loadParticipants != null) {
@@ -99,7 +100,7 @@ public class ParticipantController {
                 }
 
             //error handling
-            }catch(IOException ioe){
+            }catch(IOException ioe){ //seq 7.2
                 System.out.println("Failed to append participant to CSV!" + ioe.getMessage());
             }
 
@@ -109,7 +110,7 @@ public class ParticipantController {
     }
 
     //check for validations
-    private static String getNonEmpty(String prompt) {
+    private static String getNonEmpty(String prompt) { //seq 2.1.1
         while (true) {
             System.out.print(prompt + " ");
             String s = sc.nextLine().trim();
@@ -122,7 +123,7 @@ public class ParticipantController {
     }
 
     //validate Integers (public since organizerController class also uses it)
-    private static int IntInRange(String prompt, int min, int max) {
+    private static int IntInRange(String prompt, int min, int max) { //seq 2.1.2
         while (true) {
             System.out.print(prompt + " ");
             String s = sc.nextLine().trim();
@@ -138,7 +139,7 @@ public class ParticipantController {
     }
 
     //validate the email
-    private static String getValidEmail(String prompt) {
+    private static String getValidEmail(String prompt) { //2.1.3
         while (true) {
             System.out.print(prompt + " ");
             String s = sc.nextLine().trim();
@@ -147,7 +148,7 @@ public class ParticipantController {
         }
     }
 
-    private static String getRole() {
+    private static String getRole() {  //2.1.4
         while (true) {
             System.out.println("\nChoose Preferred Role:");
             for (int i = 0; i < defaultRoles.length; i++) {
@@ -169,7 +170,7 @@ public class ParticipantController {
     }
 
 
-    private static String getPreferredGame() {
+    private static String getPreferredGame() {   //seq 2.1.5
         while (true) {
             System.out.println("\nChoose Preferred Game:");
             for (int i = 0; i < defaultGames.length; i++) {

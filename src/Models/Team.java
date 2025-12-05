@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 
 //represent a single team in the system
 public class Team {
-    private final int teamId;
+    private int teamId;
 
     //list of participants in the team
     private final List<Participant> members = new ArrayList<>();
@@ -22,6 +22,11 @@ public class Team {
     //add a participant to the team
     public void add(Participant p) {
         members.add(p);
+    }
+
+    //setter
+    public void setTeamId(int teamId) {
+        this.teamId = teamId;
     }
 
     //calculate average skill level of all participants in the team
@@ -61,11 +66,13 @@ public class Team {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Team: ").append(teamId).append("\n Average skill:").append(String.format("%.2f", averageSkill()));
+        sb.append("Team: ").append(teamId).append("\n Average skill:").append(String.format("%.2f", averageSkill()))
+                .append("\n\n");
 
         //print for each member
         for (Participant p : members) {
-            sb.append(" ").append(p.getId()).append(" | ").append(p.getName())
+            sb.append(" ")
+                    .append(p.getId()).append(" | ").append(p.getName())
                     .append(" | Skill level: ").append(p.getSkillLevel())
                     .append(" | Game type: ").append(p.getPreferredGame())
                     .append(" | Role: ").append(p.getPreferredRole())

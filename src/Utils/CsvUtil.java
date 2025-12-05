@@ -13,7 +13,7 @@ import java.util.*;
 public class CsvUtil {
 
     //method used to load participants from CSV
-    public static List<Participant> loadParticipantsFrmCSV(String path) throws IOException {
+    public static List<Participant> loadParticipantsFrmCSV(String path) throws IOException { //seq 2.1
 
         //create a list to store participants from the CSV
         List<Participant> list = new ArrayList<>();
@@ -26,11 +26,11 @@ public class CsvUtil {
 
             String line;
             //read each row in the CSV
-            while ((line = br.readLine()) != null) {
+            while ((line = br.readLine()) != null) {  //seq 2.1.1
                 if (line.trim().isEmpty()) continue; //ignore blank lines
 
                 //convert each CSV row to Participant objects
-                Participant parsed = parseLine(line);
+                Participant parsed = parseLine(line); //seq 2.1.2 (op 1)
 
                 if (parsed != null) {
                     Participant.updateIdCounter(parsed.getId()); //update ID counter
@@ -38,11 +38,11 @@ public class CsvUtil {
                 }
             }
         }
-        return list;
+        return list;  //seq 2.1.2
     }
 
     //---Parse one CSV row into Participant object
-    private static Participant parseLine(String line){
+    private static Participant parseLine(String line){ //seq 2.1.1
 
         //split the row into columns
         List<String> columns = splitCsvLine(line);

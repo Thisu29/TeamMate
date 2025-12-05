@@ -18,7 +18,7 @@ public class SurveyThread extends Thread{
 
     //run survey processing
     @Override
-    public void run() {
+    public void run() {  //seq 5.1
         try {
             Thread.sleep(200); //simulate processing time
             int total = 0;
@@ -32,5 +32,5 @@ public class SurveyThread extends Thread{
     //return score after thread completes
     public int getScoreCalc() {
         return scoreCalc;
-    }
+    } //seq 5.2
 }

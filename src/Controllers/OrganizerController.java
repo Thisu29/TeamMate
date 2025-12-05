@@ -18,22 +18,22 @@ import java.util.logging.Logger;
 
 public class OrganizerController {
 
-    static Scanner scanner = new Scanner(System.in);
+    static Scanner sc = new Scanner(System.in);
     private static final Logger logger = Logger.getLogger(OrganizerController.class.getName());
 
 
     //Handle the organizer menu
-    public static void OrganizerFlow(){
+    public static void OrganizerFlow(){ //seq 1
         while(true){
-            System.out.println("\nWelcome!!");
+            System.out.println("\nWelcome!! \n");
             System.out.println("1. Upload CSV");
             System.out.println("2. Form Teams");
-            System.out.println("3. View Formed Teams");
+            System.out.println("3. View Formed Teams");  //seq 2
             System.out.println("4. Save formed teams to CSV");
             System.out.println("5. View unassigned participants");
-            System.out.println("\n6. Go back to main ");
-            System.out.println("Enter your choice: " + "\n");
-            String option = scanner.nextLine().trim();
+            System.out.println("\n6. Go back to main \n");
+            System.out.println("Enter your choice: ");
+            String option = sc.nextLine().trim();
 
             switch (option){
 
@@ -43,20 +43,18 @@ public class OrganizerController {
 
                     while (true){
                         System.out.println("Enter CSV file path to load participants: ");
-                        String file_path = scanner.nextLine().trim();
+                        String file_path = sc.nextLine().trim();
 
                         try{
                             //load participants using the CSV utility
-                            List<Participant> loaded = CsvUtil.loadParticipantsFrmCSV(file_path);
-
+                            List<Participant> loaded = CsvUtil.loadParticipantsFrmCSV(file_path); // seq 2.1
                             //store participants (in an array list) and the file path
-                            DataStore.loadParticipants = new ArrayList<>(loaded);
-                            DataStore.loadCSVPath = file_path;
+                            DataStore.loadParticipants = new ArrayList<>(loaded); //seq 2.2
+                            DataStore.loadCSVPath = file_path; //seq 2.3
 
-                            logger.info("CSV upload successful. Loaded " + loaded.size() + " participants from: " + file_path);
+                            logger.info("CSV upload successful. Loaded ");
 
-
-                            System.out.println("Loaded participants from CSV " + DataStore.loadParticipants.size());
+                            System.out.println("Loaded participants from CSV: " + DataStore.loadParticipants.size());
                             break;
                         } catch (IOException ioe) {
                             logger.warning("CSV upload failed. Path: " + file_path + ". Error: " + ioe.getMessage());
@@ -68,22 +66,22 @@ public class OrganizerController {
                 //OPTION 02: Form Teams using CSV
                 case "2":
                     //first check if the CSV is loaded
-                    if (DataStore.loadParticipants == null || DataStore.loadParticipants.isEmpty()){
-                        System.out.println("No participants to load! Upload CSV first");
+                    if (DataStore.loadParticipants == null || DataStore.loadParticipants.isEmpty()){  //seq 2.1
+                        System.out.println("No participants to load! Upload CSV first"); //seq 2.2
                         break;
                     }
 
                     //get team size from the user with validations
-                    int teamSize = IntInRange("Enter the team size: ", 1,100);
+                    int teamSize = IntInRange("Enter the team size: ", 1,100); //seq 2.3
                     System.out.println("Forming Teams....");
 
                     //create a new thread to handle team formation process
-                    TeamFormationThread tft = new TeamFormationThread(
+                    TeamFormationThread tft = new TeamFormationThread(  //seq 2.4
                             new ArrayList<>(DataStore.loadParticipants), teamSize,
                             new TeamFormation()
                     );
 
-                    tft.start();
+                    tft.start(); //seq 2.5
 
                     try {
                         tft.join(10000); //wait 10 seconds max for thread to finish
@@ -98,14 +96,14 @@ public class OrganizerController {
                         System.out.println("Team formation failed or timed out.");
                     }else {
                         logger.info("Team formation completed successfully. Total teams: " + DataStore.loadFormedTeams.size());
-                        System.out.println(DataStore.loadFormedTeams.size() + "Teams formed successfully");
+                        System.out.println(DataStore.loadFormedTeams.size() + " Teams formed successfully");
                     }
                     break;
 
                     //OPTION 03: VIEW FORMED TEAMS
                 case "3":
                 //check if teams are formed to view
-                    if (DataStore.loadFormedTeams == null){
+                    if (DataStore.loadFormedTeams == null){ //seq 2.1
                         System.out.println("No teams formed yet. Use option 2 to form teams!");
                     } else {
                         for (Team t : DataStore.loadFormedTeams) {
@@ -122,7 +120,7 @@ public class OrganizerController {
                     } else {
                         //get user desired path to save CSV
                         System.out.println("Enter path for formed teams CSV to save: ");
-                        String out = scanner.nextLine().trim();
+                        String out = sc.nextLine().trim();
 
                         //validate file path
                         if(out.isEmpty()){
@@ -177,7 +175,7 @@ public class OrganizerController {
     private static int IntInRange(String prompt, int min, int max){
         while (true){
             System.out.println(prompt + " ");
-            String s = scanner.nextLine().trim();
+            String s = sc.nextLine().trim();
 
             try{
                 int num = Integer.parseInt(s);

@@ -12,7 +12,7 @@ public class TeamFormation implements TeamFormationStrategy {
     private static final int maxPerGame = 2;
 
     @Override
-    public List<Team> formTeams(List<Participant> participants, int teamSize) {
+    public List<Team> formTeams(List<Participant> participants, int teamSize) {  //seq 2.2.1
 
         DataStore.unassignedParticipants = new ArrayList<>();
 
@@ -128,6 +128,11 @@ public class TeamFormation implements TeamFormationStrategy {
             }else{
                 DataStore.unassignedParticipants.addAll(t.getMembers());
             }
+        }
+
+        //number final team IDS correctly
+        for (int i = 0; i < finalTeams.size(); i++) {
+            finalTeams.get(i).setTeamId(i + 1);
         }
 
         for (int i = numOfTeams; i < leaders.size(); i++)
