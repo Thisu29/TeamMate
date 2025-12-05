@@ -28,7 +28,7 @@ public class OrganizerController {
             System.out.println("\nWelcome!! \n");
             System.out.println("1. Upload CSV");
             System.out.println("2. Form Teams");
-            System.out.println("3. View Formed Teams");  //seq 2
+            System.out.println("3. View Formed Teams");
             System.out.println("4. Save formed teams to CSV");
             System.out.println("5. View unassigned participants");
             System.out.println("\n6. Go back to main \n");
@@ -47,7 +47,7 @@ public class OrganizerController {
 
                         try{
                             //load participants using the CSV utility
-                            List<Participant> loaded = CsvUtil.loadParticipantsFrmCSV(file_path); // seq 2.1
+                            List<Participant> loaded = CsvUtil.loadParticipantsFrmCSV(file_path); // seq 1.1
                             //store participants (in an array list) and the file path
                             DataStore.loadParticipants = new ArrayList<>(loaded); //seq 2.2
                             DataStore.loadCSVPath = file_path; //seq 2.3
@@ -103,7 +103,7 @@ public class OrganizerController {
                     //OPTION 03: VIEW FORMED TEAMS
                 case "3":
                 //check if teams are formed to view
-                    if (DataStore.loadFormedTeams == null){ //seq 2.1
+                    if (DataStore.loadFormedTeams == null){ //seq 1.1
                         System.out.println("No teams formed yet. Use option 2 to form teams!");
                     } else {
                         for (Team t : DataStore.loadFormedTeams) {
